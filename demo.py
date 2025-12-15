@@ -27,7 +27,7 @@ class GPUClient:
         Args:
             policy (DummyPolicy): An instance of the policy class.
         """
-        config = _config.get_config("pi05_ft_aloha_qpos_stackbowls_fps15")
+        config = _config.get_config("pi05_ft_stack_bowls_delta_ee")
 
         # Create a trained policy.
         policy = policy_config.create_trained_policy(config,checkpoint_path)
@@ -56,10 +56,12 @@ class GPUClient:
             inputs[self.image_mapping[k]] = self.decode(state['images'][k])
         inputs['prompt'] = 'stack_the_bowls_together'
         action = np.array(state['action'], np.float32)
-        inputs['state'] = action[[0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 6, 13]]
+        # inputs['state'] = action[[0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 6, 13]]
+        inputs['state'] = action[[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]]
         action_chunk = self.policy.infer(inputs)["actions"][:16]
         actions = np.array(action_chunk)
-        result = actions[:, [0, 1, 2, 3, 4, 5, 12, 6, 7, 8, 9, 10, 11, 13]]
+        # result = actions[:, [0, 1, 2, 3, 4, 5, 12, 6, 7, 8, 9, 10, 11, 13]]
+        result = actions[:, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]]
         return result.tolist()
 
 
